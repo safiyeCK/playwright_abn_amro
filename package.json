@@ -1,0 +1,40 @@
+{
+  "name": "abn-amro",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "chrome": "npx playwright test --project=chromium --headed",
+    "firefox": "npx playwright test --project=chromium --headed",
+    "webkit": "npx playwright test --project=chromium --headed",
+    "allBrowsers": "npm run chrome && npm run firefox",
+    "abn_amro": "npx playwright test --project=chromium --headed abn_amro/hypotheek_berekenen.spec.ts",
+    "allBrowsersHeadless": "npx playwright test --project=chromium",
+    "allBrowsersHeaded": "npx playwright test --project=chromium --headed",
+    "smoke": "npx playwright test --project=chromium --headed --grep @smoke",
+    "regression": "npx playwright test --project=chromium --headed --grep @regression",
+    "allTags": "npx playwright test --project=chromium --headed --grep \"@regression|@smoke\"",
+    "hypotheek-test": "npx playwright test tests/abn_amro/hypotheek_berekenen.spec.ts --project=chromium --headed",
+    "hypotheek-with-allure": "npx playwright test tests/abn_amro/hypotheek_berekenen.spec.ts && npx allure generate allure-results -o ./allure-report --clean && npx allure open ./allure-report",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "test:allure": "playwright test && allure generate allure-results --clean && allure open allure-report",
+    "allure:generate": "allure generate allure-results --clean",
+    "allure:open": "allure open allure-report",
+    "allure:chrome": "npx playwright test tests/abn_amro/hypotheek_berekenen_flexibel.spec.ts --project=chromium --headed && npx allure generate allure-results --clean && npx allure open allure-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@faker-js/faker": "^9.9.0",
+    "@playwright/test": "^1.53.2",
+    "@types/node": "^24.0.8",
+    "allure-playwright": "^3.3.0"
+  },
+  "dependencies": {
+    "@zerostep/playwright": "^0.1.5"
+  }
+}
